@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategoriesNav from "../components/CategoriesNav.astro";
+import data from "../games/data.json";
+
+const categories = ['all', ...Object.keys(data.sections)];
+const selectedCategory = null;
+---
+
+<Layout title="Terms of Use">
+  <CategoriesNav categories={categories} selectedCategory={selectedCategory} />
+&nbsp;
+  <div class="max-w-7xl mx-auto text-white rounded-lg shadow-lg p-6">
+    <h1 class="text-4xl font-bold mb-6 text-blue-400">Terms and Conditions</h1>
+    <p class="text-lg mb-4">Last updated: October 15, 2025</p>
+    <p class="text-lg mb-4">Please read these terms and conditions carefully before using our Service.</p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Interpretation and Definitions</h2>
+    <h3 class="text-xl font-semibold mb-3 text-blue-200">Interpretation</h3>
+    <p class="text-lg mb-4">
+      The words whose initial letters are capitalized have meanings defined under the following conditions.
+      The following definitions shall have the same meaning regardless of whether they appear in singular or plural.
+    </p>
+
+    <h3 class="text-xl font-semibold mb-3 text-blue-200">Definitions</h3>
+    <ul class="list-disc list-inside space-y-2 text-lg mb-6">
+      <li><strong>Affiliate</strong> means an entity that controls, is controlled by, or is under common control with a party.</li>
+      <li><strong>Country</strong> refers to: California, United States.</li>
+      <li><strong>Company</strong> refers to RunRunGames (also referred to as "We", "Us", or "Our").</li>
+      <li><strong>Device</strong> means any device that can access the Service such as a computer, phone, or tablet.</li>
+      <li><strong>Service</strong> refers to the Website.</li>
+      <li><strong>Terms and Conditions</strong> (also referred as "Terms") form the entire agreement between you and the Company.</li>
+      <li><strong>Third-party Social Media Service</strong> means any external service or content integrated into our platform.</li>
+      <li><strong>Website</strong> refers to RunRunGames, accessible from
+        <a href="https://RunRunGames.com" target="_blank" rel="external nofollow noopener" class="text-blue-400 underline ml-1">RunRunGames.com</a>
+      </li>
+      <li><strong>You</strong> means the individual accessing or using the Service.</li>
+    </ul>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Acknowledgment</h2>
+    <p class="text-lg mb-4">
+      These Terms and Conditions govern the use of this Service and the agreement between You and the Company. By accessing or using
+      the Service, You agree to be bound by these Terms. If You disagree with any part, You may not access the Service.
+    </p>
+    <p class="text-lg mb-4">
+      You confirm that you are over the age of 18. The Company does not permit those under 18 to use the Service.
+    </p>
+    <p class="text-lg mb-4">
+      Your access and use of the Service also depend on your acceptance of our
+      <a href="/privacy-policy" class="text-blue-400 underline ml-1">Privacy Policy</a>,
+      which explains how we collect, use, and protect your information.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Links to Other Websites</h2>
+    <p class="text-lg mb-4">
+      Our Service may contain links to third-party websites or services not owned or controlled by the Company.
+      We assume no responsibility for the content or privacy practices of any third party.
+      We recommend reviewing the Terms and Privacy Policies of every site You visit.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Termination</h2>
+    <p class="text-lg mb-4">
+      We may terminate or suspend your access immediately, without notice or liability, for any reason, including breach of these Terms.
+      Upon termination, your right to use the Service ceases immediately.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Limitation of Liability</h2>
+    <p class="text-lg mb-4">
+      To the maximum extent permitted by law, the Company shall not be liable for any indirect, incidental, special, or consequential damages
+      arising from your use of the Service, including loss of data, profits, or other information.
+    </p>
+    <p class="text-lg mb-4">
+      In any case, the Company’s total liability will not exceed 100 USD or the amount You paid through the Service, whichever is greater.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">"AS IS" and "AS AVAILABLE" Disclaimer</h2>
+    <p class="text-lg mb-4">
+      The Service is provided “as is” and “as available” without any warranties of any kind. We do not guarantee uninterrupted access,
+      accuracy of content, or that the Service will be error-free or free of harmful components.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Governing Law</h2>
+    <p class="text-lg mb-4">
+      These Terms are governed by the laws of the State of California, United States, without regard to conflict of law principles.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Disputes Resolution</h2>
+    <p class="text-lg mb-4">
+      If you have any concern or dispute about the Service, you agree to first try to resolve it informally by contacting us.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">For European Union (EU) Users</h2>
+    <p class="text-lg mb-4">
+      If you are an EU consumer, you will benefit from any mandatory provisions of the law of your country of residence.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">United States Legal Compliance</h2>
+    <p class="text-lg mb-4">
+      You represent and warrant that (i) you are not located in a country subject to U.S. embargo, and (ii) you are not listed
+      on any U.S. government list of prohibited or restricted parties.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Severability and Waiver</h2>
+    <h3 class="text-xl font-semibold mb-3 text-blue-200">Severability</h3>
+    <p class="text-lg mb-4">
+      If any provision of these Terms is held invalid, it will be modified to achieve its intent as much as possible.
+      The remaining provisions will continue in full force and effect.
+    </p>
+
+    <h3 class="text-xl font-semibold mb-3 text-blue-200">Waiver</h3>
+    <p class="text-lg mb-4">
+      Failure to enforce any right or provision of these Terms shall not constitute a waiver of that right or provision.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Translation Interpretation</h2>
+    <p class="text-lg mb-4">
+      These Terms may have been translated. In case of a dispute, the original English version shall prevail.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Changes to These Terms</h2>
+    <p class="text-lg mb-4">
+      We reserve the right to update or replace these Terms at any time. Material changes will be announced at least
+      30 days before taking effect. Continued use of the Service after updates means you accept the revised Terms.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">Contact Us</h2>
+    <p class="text-lg mb-4">If you have any questions about these Terms and Conditions, you can contact us:</p>
+    <ul class="list-disc list-inside space-y-2 text-lg mb-8">
+      <li>By email: <a href="mailto:contact@RunRunGames.com" class="text-blue-400 underline">contact@RunRunGames.com</a></li>
+      <li>By visiting our website:
+        <a href="https://RunRunGames.com" class="text-blue-400 underline ml-1" target="_blank">RunRunGames.com</a>
+      </li>
+    </ul>
+
+    <p class="text-lg font-semibold text-blue-200">RunRunGames — Play. Laugh. Repeat.</p>
+  </div>
+</Layout>

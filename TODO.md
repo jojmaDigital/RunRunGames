@@ -1,0 +1,6 @@
+- [x] Add an "All Games" section at the top of the home page displaying exactly 20 games
+- [x] Keep the existing category sections (featured, new, etc.) with 10 games each below the "All Games" section
+- [x] Ensure "View All" buttons link correctly, with the new one linking to /category/all
+- [x] Modify category sections to only display categories with >5 games total, showing only 5 games for those
+- [x] Revert header and layout changes to original state
+- [ ] Test the updated home page layout

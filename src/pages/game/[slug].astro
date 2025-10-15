@@ -1,0 +1,88 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CategoriesNav from "../../components/CategoriesNav.astro";
+import GameCard from "../../components/GameCard.astro";
+import DescriptionToggle from "../../components/DescriptionToggle.astro";
+import data from "../../games/data.json";
+import fs from 'fs/promises';
+import path from 'path';
+
+export async function getStaticPaths() {
+  return Object.keys(data.games).map((slug) => ({
+    params: { slug: slug.toLowerCase() },
+  }));
+}
+
+const slug = Astro.params.slug.toLowerCase();
+const games = data.games;
+const game = games[slug as keyof typeof games];
+
+if (!game) {
+  throw new Error(`Game not found: ${slug}`);
+}
+
+const lang = 'en';
+const descriptionBasePath = game.description;
+const publicDir = path.resolve('./public');
+const fullDescriptionPath = path.join(publicDir, `${descriptionBasePath}.${lang}.html`);
+
+let descriptionHtml = '';
+try {
+  descriptionHtml = await fs.readFile(fullDescriptionPath, 'utf-8');
+} catch (err) {
+  console.error(`Failed to read description file for ${slug}:`, err);
+  descriptionHtml = '<p>Description not available.</p>';
+}
+
+const otherGames = Object.entries(games)
+  .filter(([key]) => key !== slug)
+  .slice(0, 20)
+  .map(([slug, g]) => ({ slug, ...(g) }));
+
+const categories = ['all', ...Object.keys(data.sections)];
+const selectedCategory = null;
+---
+
+<Layout title={game.title}>
+  <CategoriesNav categories={categories} selectedCategory={selectedCategory} />
+   &nbsp;
+  <main class="flex-1 ml-0 sm:ml-48 bg-gray-900 text-white min-h-screen items-center">
+    &nbsp;
+     <header class="w-full max-w-7xl mb-6">
+
+    <div class="flex flex-col lg:flex-row justify-center w-full max-w-7xl gap-4">
+      <!-- Jeu principal -->&nbsp;
+      <div class="flex-1 flex flex-col items-center">
+        &nbsp;
+        <iframe
+          src={game.playPath}
+          class="w-full rounded-lg shadow-lg border border-gray-700 max-h-[100vh] md:max-h-[250vh]"
+          style="height: auto; min-height: 700px;"
+          allowfullscreen
+          sandbox="allow-scripts allow-same-origin allow-forms"
+        ></iframe>
+
+        <h1 class="text-4xl font-extrabold mb-2">{game.title}</h1>
+        <h2 class="text-xl text-gray-400 mb-4">{game.genre}</h2>
+
+        {descriptionHtml && (
+          <DescriptionToggle descriptionHtml={descriptionHtml} />
+        )}
+      </div>
+
+      <!-- Liste droite -->
+      <div class="lg:hidden grid grid-cols-2 gap-3 w-full mt-6">
+        <h3 class="text-2xl font-bold col-span-2 mb-4">Other Games</h3>
+        {otherGames.slice(0, 10).map((g) => (
+          <GameCard key={g.slug} title={g.title} image={g.image} slug={g.slug} />
+        ))}
+      </div>
+
+      <div class="hidden lg:grid grid-cols-2 gap-3 w-1/5 max-h-[120vh]">
+        {otherGames.map((g) => (
+          <GameCard key={g.slug} title={g.title} image={g.image} slug={g.slug} />
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>

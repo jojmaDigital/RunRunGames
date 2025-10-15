@@ -1,0 +1,70 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import GameCard from "../../components/GameCard.astro";
+import data from "../../games/data.json";
+import CategoriesNav from "../../components/CategoriesNav.astro";
+
+export async function getStaticPaths() {
+  // Convertir les jeux JSON en tableau
+  const allGames = Object.entries(data.games).map(([slug, game]) => ({
+    slug,
+    ...game
+  }));
+  // Génération des catégories disponibles (sections + genres)
+
+  const categories = [
+    "all",
+    ...Object.keys(data.sections),
+    ...new Set(allGames.map((g) => g.genre.toLowerCase()))
+  ];
+
+  return categories.map((category) => ({
+    params: { category },
+  }));
+}
+
+// Récupération du paramètre de l’URL
+const category = Astro.params.category?.toLowerCase() || "all";
+
+// Convertir les jeux JSON en tableau
+const allGames = Object.entries(data.games).map(([slug, game]) => ({
+  slug,
+  ...game
+}));
+
+// Génération des catégories disponibles (sections + genres)
+const categories = [
+  "all",
+  ...Object.keys(data.sections),
+  ...new Set(allGames.map((g) => g.genre.toLowerCase()))
+];
+const url = Astro.request.url;
+const urlObj = new URL(url);
+const selectedCategory = urlObj.searchParams.get('category') || 'all';
+// Filtrer les jeux selon la catégorie
+const filteredGames =
+  category === "all"
+    ? allGames
+    : (data.sections as any)[category] // si section (featured, trending…)
+    ? allGames.filter((game) => ((data.sections as any)[category] || []).includes(game.slug))
+    : allGames.filter((game) => game.genre.toLowerCase() === category); // sinon filtrer par genre
+---
+
+
+<Layout title={`${category} Games`}>
+  <div class="flex min-h-screen overflow-y-auto">
+     <CategoriesNav categories={categories} selectedCategory={selectedCategory} />
+&nbsp;
+    <!-- Liste de jeux -->
+    <main class="flex-1 p-6 bg-gray-900">&nbsp;
+      <h1 class="text-white text-3xl font-extrabold mb-6">
+        🎮 {category.charAt(0).toUpperCase() + category.slice(1)} Games
+      </h1>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-[10px] auto-rows-fr">
+        {filteredGames.map((game) => (
+        <GameCard title={game.title} image={game.image} slug={game.slug} />
+        ))}
+      </div>
+    </main>
+  </div>
+</Layout>

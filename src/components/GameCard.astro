@@ -1,0 +1,14 @@
+---
+const { slug, title, image, link } = Astro.props;
+---
+
+<a href={link || `/game/${slug}`}
+   class="relative block rounded-2xl shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 overflow-hidden">
+  <div class="bg-white rounded-xl p-1">
+    <img src={image} alt={title} loading="lazy" class="w-full h-40 object-cover rounded-lg" />
+  </div>
+
+  <div class="absolute inset-0 bg-white bg-opacity-0 hover:bg-opacity-70 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+    <span class="text-black font-bold text-lg">{title}</span>
+  </div>
+</a>

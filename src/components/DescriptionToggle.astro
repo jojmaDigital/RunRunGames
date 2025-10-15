@@ -1,0 +1,69 @@
+---
+const { descriptionHtml } = Astro.props;
+---
+
+<style>
+  .description-container {
+    color: #d1d5db; /* text-gray-300 */
+    font-size: 1.125rem; /* text-lg */
+    line-height: 1.75rem; /* leading-relaxed */
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+
+  .gradient-fade {
+    position: relative;
+  }
+
+  .gradient-fade::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4rem;
+    background: linear-gradient(to top, rgba(17,17,17,0.9), rgba(17,17,17,0));
+    pointer-events: none;
+  }
+
+  .toggle-button {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #60a5fa; /* blue-400 */
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+
+  .toggle-button:hover {
+    color: #93c5fd; /* blue-300 */
+  }
+</style>
+
+<div class="relative">
+  <div id="description" class="description-container gradient-fade" style="max-height: 200px;" set:html={descriptionHtml}></div>
+
+  <span id="toggleButton" class="toggle-button">View All</span>
+</div>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const desc = document.getElementById('description');
+    const btn = document.getElementById('toggleButton');
+
+    let expanded = false;
+    btn.addEventListener('click', () => {
+      expanded = !expanded;
+      if (expanded) {
+        desc.style.maxHeight = '2000px';
+        desc.classList.remove('gradient-fade');
+        btn.textContent = 'See less';
+      } else {
+        desc.style.maxHeight = '200px';
+        desc.classList.add('gradient-fade');
+        btn.textContent = 'See All';
+      }
+    });
+  });
+</script>

@@ -1,11 +1,71 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import GameCard from "../components/GameCard.astro";
+import data from "../games/data.json";
+import CategoriesNav from "../components/CategoriesNav.astro";
+const categories = ['all', ...Object.keys(data.sections)];
+const selectedCategory = null;
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+type Game = {
+  title: string;
+  image: string;
+  genre: string;
+  playPath: string;
+  description: string;
+};
+
+const allGames = Object.entries(data.games).map(([slug, game]) => ({
+  slug,
+  ...game
+})) as (Game & { slug: string })[];
+
+const sections = Object.entries(data.sections)
+  .filter(([sectionName, gameSlugs]) => gameSlugs.length > 5)
+  .map(([sectionName, gameSlugs]) => ({
+    name: sectionName,
+    games: gameSlugs.slice(0, 5).map(slug => allGames.find(g => g.slug === slug)).filter(Boolean) as (Game & { slug: string })[]
+  }));
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Game Platform" >
+  <CategoriesNav categories={categories} selectedCategory={selectedCategory} />
+  <main class="min-h-screen p-6 bg-gray-900">
+    <h1 class="text-white text-3xl font-extrabold mb-6"></h1>
+
+    <!-- All Games Section -->
+    <section class="mb-12">
+      <h2 class="text-white text-2xl font-bold mb-4">All Games</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[10px] auto-rows-fr">
+        {allGames.slice(0, 10).map((game) => (
+          <div class="game-card">
+            <GameCard title={game.title} image={game.image} slug={game.slug} />
+          </div>
+        ))}
+      </div>
+      <div class="mt-6 text-right">
+        <a href="/category/all" target="_blank" class=" hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors">
+          View All
+        </a>
+      </div>
+    </section>
+
+    <!-- Category Sections -->
+    {sections.map((section) => (
+      <section class="mb-12">
+        <h2 class="text-white text-2xl font-bold mb-4 capitalize">{section.name}</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[10px] auto-rows-fr">
+          {section.games.map((game) => (
+            <div class="game-card">
+              <GameCard title={game.title} image={game.image} slug={game.slug} />
+            </div>
+          ))}
+        </div>
+        <div class="mt-6 text-right">
+          <a href={`/category/${section.name}`} target="_blank" class=" hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors">
+            View All
+          </a>
+        </div>
+      </section>
+    ))}
+  </main>
 </Layout>

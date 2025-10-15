@@ -1,0 +1,49 @@
+---
+const { categories, selectedCategory } = Astro.props;
+
+const categoryIcons: Record<string, string> = {
+  all: "🏠",
+  featured: "⭐",
+  new: "🆕",
+  trending: "🔥",
+  updated: "🔄",
+  originals: "🎮",
+  multiplayer: "👥",
+  action: "⚔️",
+  adventure: "🗺️",
+  sports: "🏅",
+  driving: "🚗",
+  racing: "🏁",
+  arcade: "🕹️",
+  puzzle: "🧩",
+  shooter: "🔫",
+  brain: "🧠",
+  merge: "🔗",
+  stack: "🧱",
+  platformer: "🦘",
+  strategy: "♟️",
+  rpg: "🛡️",
+  physics: "⚛️",
+  retro: "🎲",
+  kids: "🧒",
+  card: "🃏",
+  bike: "🏍️",
+};
+---
+
+<nav id="categories-nav" class="fixed left-0 w-12 sm:w-48 bg-gray-900 transition-all duration-300 -translate-x-full sm:translate-x-0">
+ &nbsp;
+ &nbsp;
+<h1> </h1> &nbsp;
+ {categories.map((category: string) => (
+    <a
+      href={category === 'all' ? '/category/all' : `/category/${category}`}
+      class={`flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-700 transition ${
+        category === selectedCategory ? 'bg-gray-700 font-bold' : ''
+      }`}
+    >
+      <span class="text-lg flex-shrink-0">{categoryIcons[category] || "🎮"}</span>
+      <span class="capitalize hidden sm:block">{category}</span>
+    </a>
+  ))}
+</nav>

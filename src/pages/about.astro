@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategoriesNav from "../components/CategoriesNav.astro";
+import data from "../games/data.json";
+
+const categories = ['all', ...Object.keys(data.sections)];
+const selectedCategory = null;
+---
+
+<Layout title="About Us">
+  <CategoriesNav categories={categories} selectedCategory={selectedCategory} />
+
+  <div class="max-w-7xl mx-auto text-white rounded-lg shadow-lg p-6">
+   &nbsp;
+    <h1 class="text-4xl font-bold mb-6 text-blue-400">About Us – RunRunGames</h1>
+
+    <p class="text-lg mb-4">
+      Welcome to <strong>RunRunGames</strong>, your ultimate destination for free online games where fun never stops!
+      No downloads, no registration, no waiting — just click, play, and enjoy instant entertainment.
+    </p>
+
+    <p class="text-lg mb-4">
+      We believe games should be simple, safe, and accessible to everyone. Whether you’re a kid discovering colorful
+      adventures, a teen chasing high scores, or an adult looking for a quick break, RunRunGames is your playground for
+      unlimited fun.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">🌍 Play Anytime, Anywhere</h2>
+    <p class="text-lg mb-4">
+      RunRunGames is built for players around the world. Our platform supports multiple languages and works perfectly
+      on computers, tablets, and mobile phones — play anywhere, anytime. All you need is an internet connection and
+      your love for gaming.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">🎮 A Game for Every Mood</h2>
+    <p class="text-lg mb-4">
+      Every player is unique, so RunRunGames offers an ever-growing library of titles to match your mood and style:
+    </p>
+    <ul class="list-disc list-inside text-lg mb-4 space-y-2">
+      <li><strong>Arcade & Retro</strong> – Relive the classics or master fast-paced challenges.</li>
+      <li><strong>Puzzle & Brain</strong> – Train your mind with fun puzzles.</li>
+      <li><strong>Racing & Driving</strong> – Feel the speed and test your reflexes.</li>
+      <li><strong>Action & Adventure</strong> – Explore, fight, and conquer new worlds.</li>
+      <li><strong>Shooter & Strategy</strong> – Think fast, aim sharp, and plan your victory.</li>
+      <li><strong>Sports & Multiplayer</strong> – Compete with players worldwide.</li>
+      <li><strong>Kids Games</strong> – Safe and colorful fun for younger gamers.</li>
+      <li><strong>Merge & Stack</strong> – Build, combine, and create amazing things.</li>
+    </ul>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">🚀 Why Choose RunRunGames?</h2>
+    <ul class="list-disc list-inside text-lg mb-4 space-y-2">
+      <li>No downloads – play instantly in your browser.</li>
+      <li>No sign-ups – no personal info required.</li>
+      <li>No limits – play as much as you want.</li>
+      <li>Unblocked access – works where other sites don’t.</li>
+      <li>Safe for kids – curated, family-friendly content.</li>
+    </ul>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">💡 Our Mission</h2>
+    <p class="text-lg mb-4">
+      Our mission is simple: make gaming fast, free, and fun for everyone. Games connect people, spark creativity,
+      and make life more exciting — and that’s exactly what RunRunGames is built for.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">🏆 For Everyone</h2>
+    <p class="text-lg mb-4">
+      Parents can rest easy knowing our games are safe and easy to play. Kids, teens, and adults alike can find
+      something they love — whether you’re playing solo, with friends, or as a family.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">🔒 Your Privacy Matters</h2>
+    <p class="text-lg mb-4">
+      You can play freely without sharing personal details. Some games use small cookies to save progress, but we
+      never collect unnecessary data. Your experience remains private and secure.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">🎯 Start Playing Now</h2>
+    <p class="text-lg mb-4">
+      Why wait? Explore our categories, pick your favorite, and start playing now — whether it’s racing, puzzles,
+      or epic adventures. RunRunGames is ready for you.
+    </p>
+
+    <h2 class="text-2xl font-semibold mt-8 mb-4 text-blue-300">📢 Join the RunRunGames Community</h2>
+    <p class="text-lg mb-4">
+      Every day, new players join our global community of free gamers. We add new titles regularly, so there’s always
+      something fresh to enjoy. Bookmark us, share with friends, and come back often — the fun never ends here!
+    </p>
+
+    <p class="text-lg mt-8 font-semibold text-blue-200">
+      RunRunGames — Play. Laugh. Repeat.
+    </p>
+  </div>
+</Layout>
